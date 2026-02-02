@@ -1,0 +1,163 @@
+.App{
+    /* fill the viewport */
+    min-height: 100vh;
+    height: 100%;
+    min-width: 320px;
+    width: 100%;
+
+    /* center content */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: blue;
+    margin: 0;
+}
+
+/* choice buttons */
+.choice{
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    justify-content: center;
+    position: relative; /* Added for absolute positioning of NO button */
+}
+
+.choiceOption{
+    position: relative;
+    display: inline-block;
+}
+
+.choiceInput{
+    /* visually hide the native checkbox but keep it accessible */
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* Disabled state for NO button */
+.choiceInput:disabled + .choiceBox {
+    cursor: not-allowed;
+    opacity: 0.9;
+}
+
+.choiceBox{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    border: 6px solid rgba(255,255,255,0.9);
+    background: rgba(255,255,255,0.04);
+    color: rgba(255,255,255,0.95);
+    font-weight: 900;
+    font-size: 2.25rem;
+    letter-spacing: 1px;
+    text-align: center;
+    user-select: none;
+    cursor: pointer;
+    transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+}
+
+.choiceOption:hover .choiceBox{
+    transform: translateY(-4px);
+}
+
+/* Remove hover effect for NO button since it will move away */
+.choiceOption.no:hover .choiceBox{
+    transform: none;
+}
+
+/* checked states */
+.choiceOption.yes .choiceInput:checked + .choiceBox{
+    background: linear-gradient(180deg,#16a34a,#10b981);
+    border-color: rgba(16,185,129,0.95);
+    color: white;
+}
+.choiceOption.no .choiceInput:checked + .choiceBox{
+    background: linear-gradient(180deg,#ef4444,#f97316);
+    border-color: rgba(239,68,68,0.95);
+    color: white;
+}
+
+/* show a subtle checkmark when checked */
+.choiceInput:checked + .choiceBox::after{
+    content: " ✔";
+    margin-left: 8px;
+    font-size: 1.1em;
+    opacity: 0.95;
+}
+
+
+.card{
+    height: 600px;
+    min-height: 600px; 
+    min-width: 900px;
+    width: 100%;
+    background-color: pink;
+        position: relative; /* Added for absolute positioning context */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    position: relative; /* Added for absolute positioning context */
+}
+.catimage{
+    height: 95%;
+    width: 350px;
+    background-image : url(./cat.png);
+    background-size: cover;
+    cursor: pointer;
+}
+
+/* happy replacement */
+.catimage.happy{
+    /* try to use a happy image if available */
+    background-image: url(./happy.png);
+    height: 95%;
+    width: 350px;
+    background-size: cover;
+    cursor: pointer;
+}
+
+/* fallback emoji overlay if no happy image is present
+.catimage.happy::after{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+} */
+.choice{
+    height: 40%;
+    width: 100%;
+    margin: 10px 50px;
+    background-color: rgb(144, 20, 20);
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    
+}
+.yes,.no{
+    background-color: rgb(58, 66, 61);
+    width: 170px;
+    height: 120px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+.yes{
+    margin-left: 25%;
+}
+
+/* NO button will use absolute positioning from JavaScript */
+.no {
+    margin-left: 0; /* Remove static margin */
+}
