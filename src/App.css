@@ -1,16 +1,16 @@
 .App{
-    /* fill the viewport */
+    /* full viewport */
     min-height: 100vh;
     height: 100%;
-    min-width: 320px;
     width: 100%;
-
-    /* center content */
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: blue;
     margin: 0;
+    /* subtle angled background */
+    background-color: pink;
+    color: var(--text, #e6eef8);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
 }
 
 /* choice buttons */
@@ -19,7 +19,7 @@
     gap: 1.5rem;
     align-items: center;
     justify-content: center;
-    position: relative; /* Added for absolute positioning of NO button */
+    position: relative; /* absolute children positioned relative to this */
 }
 
 .choiceOption{
@@ -35,34 +35,35 @@
     height: 0;
 }
 
-/* Disabled state for NO button */
+/* Disabled state for NO button (kept subtle) */
 .choiceInput:disabled + .choiceBox {
     cursor: not-allowed;
-    opacity: 0.9;
+    opacity: 0.85;
 }
 
 .choiceBox{
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
-    height: 100%;
-    border-radius: 16px;
-    border: 6px solid rgba(255,255,255,0.9);
-    background: rgba(255,255,255,0.04);
-    color: rgba(255,255,255,0.95);
-    font-weight: 900;
-    font-size: 2.25rem;
-    letter-spacing: 1px;
+    width: 180px;
+    height: 140px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.04);
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    color: var(--text, #e6eef8);
+    font-weight: 800;
+    font-size: 1.9rem;
+    letter-spacing: 0.6px;
     text-align: center;
     user-select: none;
     cursor: pointer;
-    transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    transition: transform 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
+    box-shadow: 0 8px 24px rgba(2,6,23,0.6);
 }
 
 .choiceOption:hover .choiceBox{
-    transform: translateY(-4px);
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 14px 36px rgba(2,6,23,0.7);
 }
 
 /* Remove hover effect for NO button since it will move away */
@@ -72,14 +73,14 @@
 
 /* checked states */
 .choiceOption.yes .choiceInput:checked + .choiceBox{
-    background: linear-gradient(180deg,#16a34a,#10b981);
-    border-color: rgba(16,185,129,0.95);
-    color: white;
+    background: linear-gradient(180deg, #19a974 0%, #10b981 100%);
+    border-color: rgba(16,185,129,0.15);
+    color: #032012;
 }
 .choiceOption.no .choiceInput:checked + .choiceBox{
-    background: linear-gradient(180deg,#ef4444,#f97316);
-    border-color: rgba(239,68,68,0.95);
-    color: white;
+    background: linear-gradient(180deg, #ff6b6b 0%, #ff8a5b 100%);
+    border-color: rgba(255,107,107,0.15);
+    color: #2b0700;
 }
 
 /* show a subtle checkmark when checked */
@@ -92,23 +93,27 @@
 
 
 .card{
-    height: 600px;
-    min-height: 600px; 
     min-width: 900px;
-    width: 100%;
-    background-color: pink;
-        position: relative; /* Added for absolute positioning context */
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(2,6,23,0.6);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    gap: 16px;
     align-items: center;
-    position: relative; /* Added for absolute positioning context */
+    position: relative;
 }
 .catimage{
-    height: 95%;
-    width: 350px;
-    background-image : url(./cat.png);
+    height: 360px;
+    width: 360px;
+    border-radius: 12px;
+    background-image: url(./cat.png);
     background-size: cover;
+    background-position: center;
+    box-shadow: inset 0 -40px 80px rgba(0,0,0,0.25), 0 10px 30px rgba(2,6,23,0.5);
+    position: relative;
+    overflow: hidden;
     cursor: pointer;
 }
 
@@ -116,48 +121,24 @@
 .catimage.happy{
     /* try to use a happy image if available */
     background-image: url(./happy.png);
-    height: 95%;
-    width: 350px;
-    background-size: cover;
-    cursor: pointer;
 }
 
-/* fallback emoji overlay if no happy image is present
-.catimage.happy::after{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 4rem;
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    left: 0;
-    top: 0;
-} */
 .choice{
-    height: 40%;
     width: 100%;
-    margin: 10px 50px;
-    background-color: rgb(144, 20, 20);
-    display: flex;
-    flex-direction: row;
-    justify-content: start;
-    
-}
-.yes,.no{
-    background-color: rgb(58, 66, 61);
-    width: 170px;
-    height: 120px;
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
+    gap: 28px;
+    padding: 18px 12px;
 }
-.yes{
-    margin-left: 25%;
+.yes, .no{
+    width: 180px;
+    height: 140px;
 }
 
-/* NO button will use absolute positioning from JavaScript */
-.no {
-    margin-left: 0; /* Remove static margin */
+/* ensure moved absolute NO doesn't overlap the card edges */
+.choiceOption.no.moved .choiceBox{
+    /* slightly stronger shadow when moved */
+    box-shadow: 0 20px 50px rgba(2,6,23,0.72);
 }

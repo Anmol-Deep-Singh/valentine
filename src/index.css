@@ -16,6 +16,7 @@
 /* Ensure the app and root fill the viewport so percentage heights work */
 html, body, #root {
   height: 100%;
+  background-color: pink;
 }
 
 a {
@@ -49,7 +50,7 @@ button {
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a;
+  background-color: pink;
   cursor: pointer;
   transition: border-color 0.25s;
 }
